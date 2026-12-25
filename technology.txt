@@ -1,0 +1,10 @@
+Cloud computing allows users to access computing
+resources such as storage, servers and databases
+over the internet.
+
+It reduces the need for expensive physical
+infrastructure. Popular cloud platforms include
+Amazon Web Services, Microsoft Azure and Google Cloud.
+
+Cloud computing is widely used by businesses,
+educational institutions and developers.
