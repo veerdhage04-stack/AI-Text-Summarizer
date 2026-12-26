@@ -228,38 +228,60 @@ class Conversation:
 
 
 
+
 if __name__ == "__main__":
 
-    with open("technology.txt", "r", encoding="utf-8") as file:
+    with open("test_document.txt", "r", encoding="utf-8") as file:
         text = file.read()
 
     sections = split_sections(text)
 
+    print("\n========== DOCUMIND ==========") 
     print("DOCUMENT: technology.txt")
     print("Total sections:", len(sections))
 
     print("\nGenerating document summary...")
+    result = summarize_document(sections)
 
-result = summarize_document(sections)
-print("\n========== FINAL SUMMARY ==========")
-print(result)
+    conversation = Conversation(result)
 
-print("\nGenerating key points...")
+    while True:
+        print("\n========== DOCUMIND MENU ==========")
+        print("1. summary")
+        print("2. key_points")
+        print("3. quiz_me")
+        print("4. ask a follow-up question")
+        print("5. exit")
 
-print("\nGenerating revision questions...")
+        choice = input("\nEnter your choice: ").strip().lower()
 
-questions = generate_revision_questions(result)
+        if choice in ["1", "summary"]:
+            print("\n========== FINAL SUMMARY ==========")
+            print(result)
 
-print("\n========== REVISION QUESTIONS ==========")
-print(questions)
+        elif choice in ["2", "key_points"]:
+            print("\nGenerating key points...")
+            points = extract_key_points(result)
+            print("\n========== KEY POINTS ==========")
+            print(points)
 
-print("\n========== ASK DOCUMIND ==========")
+        elif choice in ["3", "quiz_me"]:
+            print("\nGenerating revision questions...")
+            questions = generate_revision_questions(result)
+            print("\n========== REVISION QUESTIONS ==========")
+            print(questions)
 
-conversation = Conversation(result)
+        elif choice in ["4", "ask"]:
+            question = input("Ask one question about the document: ")
 
-question = input("Ask one question about the document (or press Enter to skip): ")
+            if question.strip():
+                answer = conversation.ask(question)
+                print("\nANSWER:")
+                print(answer)
 
-if question.strip():
-    answer = conversation.ask(question)
-    print("\nANSWER:")
-    print(answer)
+        elif choice in ["5", "exit", "quit"]:
+            print("Thank you for using DocuMind!")
+            break
+
+        else:
+            print("Invalid choice. Please try again.")

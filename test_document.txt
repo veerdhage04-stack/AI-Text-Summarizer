@@ -1,0 +1,15 @@
+1. Introduction to Artificial Intelligence
+
+Artificial Intelligence enables machines to perform tasks that normally require human intelligence.
+
+2. Machine Learning
+
+Machine Learning allows computers to learn patterns from data and improve their performance.
+
+3. Deep Learning
+
+Deep Learning uses neural networks with multiple layers to process complex information.
+
+4. Applications of AI
+
+AI is used in healthcare, education, banking, transportation, and many other industries.

@@ -12,6 +12,7 @@ DocuMind is an AI-powered document processing application built using Python and
 - **Revision Questions:** Generates 3–5 questions with answers to help students revise.
 - **Follow-up Conversation:** Allows users to ask one question about the document using its summary as context.
 - **Error Handling:** Handles file and API errors.
+- **Interactive Menu:** Provides options to summarize documents, extract key points, generate quizzes, ask follow-up questions, and exit.
 
 ## Technologies Used
 
@@ -43,7 +44,8 @@ AI-Text-Summarizer/
 
    `git clone https://github.com/veerdhage04-stack/AI-Text-Summarizer.git`
 
-2. Open the project folder.
+2. Open the project folder :
+      cd AI-Text-Summarizer
 
 3. Install dependencies:
 
