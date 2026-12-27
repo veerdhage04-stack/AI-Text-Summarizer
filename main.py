@@ -2,6 +2,7 @@
 import os
 from dotenv import load_dotenv
 from google import genai
+from rag_answer import answer_question
 
 # Load environment variables
 load_dotenv()
@@ -53,46 +54,77 @@ def summarize(text):
 
 
 
+
 def main():
 
     print("==============================")
-    print("      AI TEXT SUMMARIZER")
+    print("        DOCUMIND")
     print("==============================")
+    print("1. Enter a text file path to summarize")
+    print("2. Use /ask <question> to ask your PDFs")
+    print("3. Type quit to exit")
 
     while True:
 
-        file_path = input(
-            "\nEnter text file path (or type quit): "
+        user_input = input(
+            "\nEnter your choice or command: "
         ).strip()
 
-        if file_path.lower() == "quit":
-            print("Thank you for using AI Summarizer!")
+        if user_input.lower() == "quit":
+            print("Thank you for using DocuMind!")
             break
 
-        try:
-            with open(file_path, "r", encoding="utf-8") as file:
-                text = file.read()
+        elif user_input.startswith("/ask "):
 
-            print("\nGenerating summary...")
+            question = user_input[5:].strip()
 
-            result = summarize(text)
+            if not question:
+                print("Please enter a question after /ask.")
+                continue
 
-            print("\n========== SUMMARY ==========")
-            print(result)
-            print("=============================")
+            try:
+                print("\nSearching your documents...")
 
-        except FileNotFoundError:
-            print("Error: File not found. Check the file path.")
+                answer, sources = answer_question(question)
 
-        except UnicodeDecodeError:
-            print("Error: Unable to read this file.")
+                print("\n========== DOCUMIND ANSWER ==========")
+                print(answer)
 
-        except PermissionError:
-            print("Error: Permission denied.")
+                print("\n========== SOURCE DOCUMENTS ==========")
 
-        except OSError as error:
-            print(f"File error: {error}")
+                for source in sources:
+                    print("-", source)
 
+            except Exception as error:
+                print(f"Unable to answer your question: {error}")
+
+        else:
+
+            file_path = user_input
+
+            try:
+                with open(file_path, "r", encoding="utf-8") as file:
+                    text = file.read()
+
+                print("\nGenerating summary...")
+
+                result = summarize(text)
+
+                print("\n========== SUMMARY ==========")
+                print(result)
+                print("=============================")
+
+            except FileNotFoundError:
+                print("Error: File not found. Check the file path.")
+
+            except UnicodeDecodeError:
+                print("Error: Unable to read this file.")
+
+            except PermissionError:
+                print("Error: Permission denied.")
+
+            except OSError as error:
+                print(f"File error: {error}")
 
 if __name__ == "__main__":
     main()

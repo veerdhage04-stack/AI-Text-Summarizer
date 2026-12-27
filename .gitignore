@@ -2,3 +2,9 @@
 __pycache__/
 *.pyc
 .venv/
+
+# Personal PDF documents
+documents/
+
+# Generated embedding cache
+embedding_cache.json
