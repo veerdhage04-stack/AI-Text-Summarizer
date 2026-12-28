@@ -3,7 +3,7 @@ from google import genai
 import os
 from dotenv import load_dotenv
 
-from retriever import retrieve
+from retriever import retrieve, retrieve_from_chunks
 from rag_prompt import build_rag_prompt
 
 # Load Gemini API key
@@ -33,6 +33,37 @@ def answer_question(question):
     ))
 
     return response.text, sources
+
+
+def answer_question_from_chunks(question, all_chunks):
+    """Answer a question using uploaded document chunks."""
+
+    # Retrieve relevant chunks from session data
+    retrieved_chunks = retrieve_from_chunks(
+        question,
+        all_chunks,
+        top_k=10
+    )
+
+    if not retrieved_chunks:
+        return "not found in the documents", []
+
+    # Build the RAG prompt
+    prompt = build_rag_prompt(question, retrieved_chunks)
+
+    # Generate answer using Gemini
+    response = client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=prompt
+    )
+
+    # Collect source document names
+    sources = list(set(
+        chunk["source"] for chunk in retrieved_chunks
+    ))
+
+    return response.text, sources
+
 
 
 if __name__ == "__main__":

@@ -1,0 +1,35 @@
+
+[
+    {
+        "question": "What is an operating system?",
+        "expected_keywords": ["hardware resources", "user interface"]
+    },
+    {
+        "question": "What is booting?",
+        "expected_keywords": ["computer memory", "switched on"]
+    },
+    {
+        "question": "What is the role of an operating system as a command interpreter?",
+        "expected_keywords": ["commands", "CPU"]
+    },
+    {
+        "question": "What are time multiplexing and space multiplexing used for?",
+        "expected_keywords": ["resource manager", "time multiplexing"]
+    },
+    {
+        "question": "What is digital marketing?",
+        "expected_keywords": ["bidirectional", "social media"]
+    },
+    {
+        "question": "What is bidirectional communication in digital marketing?",
+        "expected_keywords": ["businesses", "customers"]
+    },
+    {
+        "question": "What is the global reach of digital marketing?",
+        "expected_keywords": ["global audiences"]
+    },
+    {
+        "question": "Why is digital marketing cost-effective?",
+        "expected_keywords": ["traditional marketing"]
+    }
+]

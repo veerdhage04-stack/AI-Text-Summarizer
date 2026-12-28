@@ -61,6 +61,34 @@ def retrieve(question, top_k=3):
     # Return top matching chunks
     return results[:top_k]
 
+
+def retrieve_from_chunks(question, all_chunks, top_k=10):
+    """Retrieve relevant chunks from an in-memory document collection."""
+
+    question_embedding = embed(question)
+
+    results = []
+
+    for chunk in all_chunks:
+        score = cosine_similarity(
+            question_embedding,
+            chunk["embedding"]
+        )
+
+        results.append({
+            "text": chunk["text"],
+            "source": chunk["source"],
+            "score": score
+        })
+
+    results.sort(
+        key=lambda item: item["score"],
+        reverse=True
+    )
+
+    return results[:top_k]
+
+
 if __name__ == "__main__":
 
     question = "What is an operating system?"
